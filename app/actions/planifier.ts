@@ -2,7 +2,8 @@
 
 import { sendPlanifierNotification } from '@/lib/email'
 import { createCalendarEvent }       from '@/lib/google-calendar'
-import { notifyNewContact }          from '@/lib/contact-notifications'
+import { notifyNewContact, parisToUtc } from '@/lib/contact-notifications'
+import { db }                        from '@/lib/db'
 
 export interface PlanifierInput {
   firstName: string
@@ -83,6 +84,24 @@ export async function submitPlanifier(input: PlanifierInput) {
     await sendPlanifierNotification(input)
   } catch (err) {
     console.error('[planifier] Email error:', err)
+  }
+
+  // Enregistrement en base (sert aux rappels Telegram avant le RDV)
+  try {
+    await db.rdvRequest.create({
+      data: {
+        firstName: input.firstName,
+        lastName:  input.lastName,
+        email:     input.email,
+        phone:     input.phone || null,
+        date:      input.date,
+        time:      input.time,
+        message:   input.message || null,
+        startsAt:  parisToUtc(input.date, input.time),
+      },
+    })
+  } catch (err) {
+    console.error('[planifier] Enregistrement RDV impossible :', err)
   }
 
   // Notification Telegram (bot "Contacts", non bloquant)

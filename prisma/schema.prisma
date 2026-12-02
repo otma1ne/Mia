@@ -948,3 +948,23 @@ model TelegramContactSubscriber {
   username  String?
   createdAt DateTime @default(now())
 }
+
+// ─────────────────────────────────────────
+// RdvRequest (demandes du formulaire /planifier, pour les rappels Telegram)
+// ─────────────────────────────────────────
+
+model RdvRequest {
+  id             String    @id @default(auto()) @map("_id") @db.ObjectId
+  firstName      String
+  lastName       String
+  email          String
+  phone          String?
+  date           String    // "YYYY-MM-DD" (heure de Paris)
+  time           String    // "HH:MM"     (heure de Paris)
+  message        String?
+  startsAt       DateTime  // date + heure converties en UTC
+  reminderSentAt DateTime?
+  createdAt      DateTime  @default(now())
+
+  @@index([startsAt])
+}
