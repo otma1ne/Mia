@@ -935,3 +935,16 @@ model TelegramSubscriber {
   username  String?
   createdAt DateTime @default(now())
 }
+
+// ─────────────────────────────────────────
+// TelegramContactSubscriber (personnes qui reçoivent les demandes de contact
+// via le 2e bot Telegram)
+// ─────────────────────────────────────────
+
+model TelegramContactSubscriber {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  chatId    String   @unique
+  name      String?
+  username  String?
+  createdAt DateTime @default(now())
+}
