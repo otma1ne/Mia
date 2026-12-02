@@ -2,6 +2,7 @@
 
 import { sendPlanifierNotification } from '@/lib/email'
 import { createCalendarEvent }       from '@/lib/google-calendar'
+import { notifyNewContact }          from '@/lib/contact-notifications'
 
 export interface PlanifierInput {
   firstName: string
@@ -82,6 +83,13 @@ export async function submitPlanifier(input: PlanifierInput) {
     await sendPlanifierNotification(input)
   } catch (err) {
     console.error('[planifier] Email error:', err)
+  }
+
+  // Notification Telegram (bot "Contacts", non bloquant)
+  try {
+    await notifyNewContact(input)
+  } catch (err) {
+    console.error('[planifier] Telegram error:', err)
   }
 
   return {
