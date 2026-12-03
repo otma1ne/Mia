@@ -41,12 +41,16 @@ export function parisToUtc(date: string, time: string): Date {
   return new Date(guess - (asParis - guess))
 }
 
-/** Envoie un texte à tous les destinataires du bot "Contacts". */
+/**
+ * Envoie un texte à tous les destinataires du bot "Contacts".
+ * Lève une erreur si rien n'a pu être envoyé (bot non configuré, aucun
+ * destinataire, ou tous les envois refusés par Telegram) : l'appelant sait
+ * ainsi que le message n'est pas parti (ex. le rappel sera retenté).
+ */
 export async function sendToContactBot(text: string, tag = '[contact]') {
   const token = process.env.TELEGRAM_CONTACT_BOT_TOKEN
   if (!token) {
-    console.warn(`${tag} TELEGRAM_CONTACT_BOT_TOKEN absent — pas de notification Telegram`)
-    return
+    throw new Error(`${tag} TELEGRAM_CONTACT_BOT_TOKEN absent — pas de notification Telegram`)
   }
   const envIds = (process.env.TELEGRAM_CONTACT_CHAT_ID ?? '').split(',').map(id => id.trim()).filter(Boolean)
   const subscribers = await db.telegramContactSubscriber.findMany({ select: { chatId: true } }).catch(err => {
@@ -55,8 +59,7 @@ export async function sendToContactBot(text: string, tag = '[contact]') {
   })
   const chatIds = [...new Set([...envIds, ...subscribers.map(s => s.chatId)])]
   if (chatIds.length === 0) {
-    console.warn(`${tag} Aucun destinataire Telegram`)
-    return
+    throw new Error(`${tag} Aucun destinataire Telegram`)
   }
   const results = await Promise.allSettled(chatIds.map(async chatId => {
     const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
@@ -69,6 +72,9 @@ export async function sendToContactBot(text: string, tag = '[contact]') {
   const failed = results.filter(r => r.status === 'rejected')
   failed.forEach(r => console.error(`${tag} Notification Telegram échouée :`, (r as PromiseRejectedResult).reason))
   console.log(`${tag} Telegram envoyé à ${chatIds.length - failed.length}/${chatIds.length} destinataire(s)`)
+  if (failed.length === chatIds.length) {
+    throw new Error(`${tag} Aucun message Telegram n'a pu être envoyé`)
+  }
 }
 
 export async function notifyNewContact(c: ContactNotification) {
