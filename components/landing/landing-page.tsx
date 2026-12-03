@@ -609,7 +609,7 @@ export default function LandingPage({
           </div>
           <div className="reveal-up grid grid-cols-2 gap-x-10 gap-y-10">
             {[
-              { n: '2019', label: 'Année de fondation'   },
+              { n: '2026', label: 'Année de fondation'   },
             ].map(({ n, label }) => (
               <div key={label}>
                 <div className="font-heading leading-none mb-2 tracking-[-0.04em]"
