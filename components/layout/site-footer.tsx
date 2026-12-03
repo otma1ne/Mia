@@ -3,6 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import logoLightSrc from '@/public/logo-light.png'
 import { FOOTER_COLS } from '@/components/landing/footer-links'
+import QualiopiBadge from '@/components/layout/qualiopi-badge'
 
 const LINK_COLS = FOOTER_COLS
 
@@ -20,6 +21,7 @@ export default function SiteFooter() {
             <p className="sf-tagline">
               Centre de formation professionnelle certifié.<br />Building skills. Shaping futures.
             </p>
+            <QualiopiBadge />
           </div>
 
           {/* Link columns */}

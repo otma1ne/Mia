@@ -17,6 +17,7 @@ import {
 import WaitlistForm from '@/components/landing/waitlist-form'
 import SpaceSwitch from '@/components/layout/space-switch'
 import { FOOTER_COLS } from '@/components/landing/footer-links'
+import QualiopiBadge from '@/components/layout/qualiopi-badge'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -896,6 +897,7 @@ export default function LandingPage({
               <p className="text-[14px] leading-[1.6] max-w-[200px]" style={{ color: 'var(--mia-slate)' }}>
                 Centre de formation professionnelle certifié. Building skills. Shaping futures.
               </p>
+              <QualiopiBadge />
             </div>
 
             {/* Link columns */}
