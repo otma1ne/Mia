@@ -9,7 +9,7 @@ export default function QualiopiBadge() {
       download="Certificat-Qualiopi-MIA.pdf"
       title="Télécharger notre certificat Qualiopi (PDF)"
       aria-label="Télécharger notre certificat Qualiopi (PDF)"
-      className="qualiopi-badge group mt-6 inline-flex flex-col items-start gap-2"
+      className="qualiopi-badge group mt-6 inline-block"
     >
       <span
         className="block rounded-[10px] bg-white p-2 transition-transform duration-200 group-hover:-translate-y-0.5"
@@ -21,12 +21,6 @@ export default function QualiopiBadge() {
           width={170}
           className="h-auto w-[170px]"
         />
-      </span>
-      <span
-        className="text-[12px] underline-offset-2 transition-colors group-hover:underline"
-        style={{ color: 'rgba(255,255,255,0.45)' }}
-      >
-        Télécharger le certificat
       </span>
     </a>
   )
