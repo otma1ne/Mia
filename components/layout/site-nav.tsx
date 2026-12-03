@@ -4,18 +4,34 @@ import './site-nav.css'
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import logoSrc      from '@/public/logo.png'
 import logoLightSrc from '@/public/logo-light.png'
 import { ArrowRight, Menu, X } from 'lucide-react'
+import SpaceSwitch, { type Space } from '@/components/layout/space-switch'
 
-const NAV_LINKS = [
-  ['/#formations',   'Formations'   ],
-  ['/#pourquoi',     'Pourquoi MIA' ],
-  ['/#financements', 'Financements' ],
-  ['/#contact',      'Contact'      ],
-] as const
+const NAV_LINKS: Record<Space, [string, string][]> = {
+  accueil: [
+    ['/#espaces',  'Nos offres'      ],
+    ['/#about',    'Qui sommes-nous' ],
+    ['/#pourquoi', 'Pourquoi MIA'    ],
+    ['/#contact',  'Contact'         ],
+  ],
+  particuliers: [
+    ['/particuliers#formations',   'Formations'   ],
+    ['/particuliers#pourquoi',     'Pourquoi MIA' ],
+    ['/particuliers#financements', 'Financements' ],
+    ['/particuliers#contact',      'Contact'      ],
+  ],
+  entreprises: [
+    ['/entreprises#offre',        'Notre offre'  ],
+    ['/entreprises#formations',   'Formations'   ],
+    ['/entreprises#financements', 'Financements' ],
+    ['/entreprises#contact',      'Contact'      ],
+  ],
+}
 
-export default function SiteNav() {
+export default function SiteNav({ space = 'accueil' }: { space?: Space } = {}) {
+  const navLinks = NAV_LINKS[space]
+  const switchSpace = space === 'accueil' ? undefined : space
   const [scrolled,  setScrolled]  = useState(false)
   const [menuOpen,  setMenuOpen]  = useState(false)
 
@@ -42,8 +58,9 @@ export default function SiteNav() {
           </Link>
 
           {/* Desktop nav links */}
-          <div className="hidden md:flex items-center gap-7">
-            {NAV_LINKS.map(([href, label]) => (
+          <div className="hidden lg:flex items-center gap-5">
+            <SpaceSwitch space={switchSpace} />
+            {navLinks.map(([href, label]) => (
               <Link key={href} href={href} className="sn-link text-[14px] font-medium">
                 {label}
               </Link>
@@ -53,12 +70,12 @@ export default function SiteNav() {
           {/* Col 3 — CTA on desktop, hamburger on mobile */}
           <div className="flex items-center justify-self-end">
             <Link href="/login"
-                  className="sn-btn-primary hidden md:inline-flex items-center gap-2 text-[14px] font-semibold px-5 py-2.5 rounded-[32px] hover:-translate-y-px transition-transform">
+                  className="sn-btn-primary hidden lg:inline-flex items-center gap-2 text-[14px] font-semibold px-5 py-2.5 rounded-[32px] hover:-translate-y-px transition-transform">
               Mon espace <ArrowRight className="w-3.5 h-3.5" />
             </Link>
             <button
               type="button"
-              className="md:hidden sn-hamburger p-2 rounded-lg"
+              className="lg:hidden sn-hamburger p-2 rounded-lg"
               onClick={() => setMenuOpen(o => !o)}
               aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
               aria-expanded={menuOpen}
@@ -91,8 +108,12 @@ export default function SiteNav() {
           </button>
         </div>
 
+        <div className="sn-side-switch">
+          <SpaceSwitch space={switchSpace} onNavigate={() => setMenuOpen(false)} />
+        </div>
+
         <nav className="sn-side-links">
-          {NAV_LINKS.map(([href, label]) => (
+          {navLinks.map(([href, label]) => (
             <Link key={href} href={href} className="sn-side-link"
                   onClick={() => setMenuOpen(false)}>
               {label}

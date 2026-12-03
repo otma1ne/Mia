@@ -1,0 +1,26 @@
+/* Sélecteur Particuliers | Entreprises — hérite des couleurs du menu parent */
+.space-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--nav-link-color, var(--sn-link-color, var(--text-muted))) 35%, transparent);
+  white-space: nowrap;
+}
+.space-switch-item {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--nav-link-color, var(--sn-link-color, var(--text-muted)));
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.space-switch-item:hover {
+  color: var(--nav-link-hover, var(--sn-link-hover, var(--text-strong)));
+}
+.space-switch-item.is-active {
+  background: var(--mia-purple);
+  color: #fff;
+}

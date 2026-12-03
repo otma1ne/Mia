@@ -1,9 +1,5 @@
-import { db } from '@/lib/db'
 import LandingPage from '@/components/landing/landing-page'
 import WaitlistForm from '@/components/landing/waitlist-form'
-import Image from 'next/image'
-import logoLightSrc from '@/public/logo-light.png'
-import type { FormationType } from '@prisma/client'
 
 export const dynamic = 'force-dynamic'
 
@@ -49,39 +45,6 @@ export default async function HomePage() {
     )
   }
 
-  // ✅ VERSION SAFE (sans _count ni relations)
-  const [rawCategories, rawFormations] = await Promise.all([
-    db.category.findMany({
-      orderBy: { name: 'asc' },
-    }),
-
-    db.formation.findMany({
-      where: { status: 'PUBLISHED' },
-      orderBy: { createdAt: 'desc' },
-      take: 8,
-    }),
-  ])
-
-  // ✅ Mapping safe
-  const categories = rawCategories.map((c) => ({
-    name: c.name,
-    description: c.description ?? '',
-    count: 0, // temporaire
-  }))
-
-  const formations = rawFormations.map((f) => ({
-    id: f.id,
-    title: f.title,
-    description: f.description,
-    categoryName: '', // temporaire
-    type: f.type as FormationType,
-    price: f.price,
-    duration: f.duration,
-    thumbnail: f.thumbnail,
-    enrollmentCount: 0, // temporaire
-    moduleCount: 0, // temporaire
-  }))
-
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'EducationalOrganization',
@@ -100,7 +63,7 @@ export default async function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <LandingPage categories={categories} formations={formations} />
+      <LandingPage space="accueil" formations={[]} />
     </>
   )
 }

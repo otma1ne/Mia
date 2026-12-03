@@ -123,9 +123,23 @@
 .sn-side-cta:hover { background: var(--mia-violet); }
 
 /* Desktop: hide side-menu controls */
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .sn-side-overlay,
   .sn-side-panel { display: none; }
+}
+
+/* Particuliers | Entreprises switch inside the mobile panel */
+.sn-side-switch {
+  padding: 16px 24px 0;
+}
+
+/* Below desktop: flex row so hidden grid items don't collapse columns */
+@media (max-width: 1023px) {
+  .sn-content {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: center;
+  }
 }
 
 /* Mobile: flex row instead of 3-col grid so hidden items don't collapse columns */

@@ -2,26 +2,9 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import logoLightSrc from '@/public/logo-light.png'
+import { FOOTER_COLS } from '@/components/landing/footer-links'
 
-const LINK_COLS = [
-  {
-    heading: 'Formations',
-    links: [
-      { label: 'Développement Web',     href: '/#formations' },
-      { label: 'Data Science & IA',     href: '/#formations' },
-      { label: 'Business & Management', href: '/#formations' },
-      { label: 'Design UX/UI',          href: '/#formations' },
-    ],
-  },
-  {
-    heading: 'MIA',
-    links: [
-      { label: 'Qui sommes-nous', href: '/#pourquoi'     },
-      { label: 'Certifications',  href: '/#financements' },
-      { label: 'Financements',    href: '/#financements' },
-    ],
-  },
-]
+const LINK_COLS = FOOTER_COLS
 
 export default function SiteFooter() {
   return (
