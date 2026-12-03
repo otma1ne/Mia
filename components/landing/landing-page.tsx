@@ -10,8 +10,8 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
 import {
-  ArrowRight, MapPin, Phone, Mail, Clock, Star,
-  ChevronLeft, ChevronRight, CheckCircle2, BookOpen,
+  ArrowRight, MapPin, Phone, Mail, Clock,
+  CheckCircle2, BookOpen,
   Menu, X,
 } from 'lucide-react'
 import WaitlistForm from '@/components/landing/waitlist-form'
@@ -44,134 +44,35 @@ const FORMATION_TYPE_LABELS: Record<string, string> = {
 }
 
 
-const STATS = [
-  { n: '850+',  label: 'Étudiants formés'    },
-  { n: '94 %',  label: "Taux d'insertion"    },
-  { n: '28+',   label: 'Formateurs certifiés' },
-]
-
 const PILLARS = [
   {
     n: '01',
     title: 'Formateurs experts & certifiés',
     desc: 'Nos formateurs sont des professionnels actifs, certifiés et reconnus. Ils apportent une expertise terrain directement applicable en entreprise.',
-    kpis: [
-      { end: 28,  suffix: '+',   label: 'formateurs certifiés' },
-      { end: 9.5, suffix: '/10', label: 'satisfaction moyenne' },
-    ],
   },
   {
     n: '02',
     title: 'Programmes certifiants reconnus',
-    desc: "Tous nos programmes sont éligibles CPF et reconnus par les organismes officiels. Vos certifications ouvrent des portes sur le marché du travail.",
-    kpis: [
-      { end: 850, suffix: '+', label: 'certifications délivrées' },
-      { end: 80,  suffix: '+', label: 'partenaires entreprises'  },
-    ],
+    desc: "Nos programmes sont reconnus par les organismes officiels. Vos certifications ouvrent des portes sur le marché du travail.",
   },
   {
     n: '03',
-    title: 'Résultats concrets & mesurables',
-    desc: "94 % de nos étudiants trouvent un emploi dans les 6 mois. Nous accompagnons chaque apprenant jusqu'à l'insertion professionnelle.",
-    kpis: [
-      { end: 94, suffix: '%',     label: "taux d'insertion pro"  },
-      { end: 6,  suffix: ' mois', label: 'délai moyen insertion' },
-    ],
+    title: "Accompagnement jusqu'à l'emploi",
+    desc: "Nous accompagnons chaque apprenant jusqu'à l'insertion professionnelle.",
   },
 ]
 
-const CERTS = ['Qualiopi', 'RNCP', 'CPF éligible', 'OPCO', 'Microsoft', 'AWS']
+const CERTS = ['Qualiopi', 'RNCP', 'OPCO', 'Microsoft', 'AWS']
 
 const FINANCEMENTS = [
-  { n: '01', title: 'CPF',              detail: "Jusqu'à 5 000 €"        },
-  { n: '02', title: 'OPCO / Employeur', detail: 'Prise en charge totale' },
-  { n: '03', title: 'Pôle Emploi',      detail: 'AIF disponible'          },
-  { n: '04', title: 'Autofinancement',  detail: 'Paiement en 3×'          },
-]
-
-const TESTIMONIALS = [
-  {
-    name: 'Yasmine B.', role: 'Développeuse Web · Promo 2025', stars: 5,
-    quote: "MIA Académie a transformé mon parcours. En 6 mois j'ai acquis les compétences pour décrocher mon premier emploi de développeuse.",
-  },
-  {
-    name: 'Karim L.', role: 'Data Analyst · Promo 2024', stars: 5,
-    quote: "Formation de très haute qualité. L'approche pratique et les certifications reconnues m'ont permis de trouver un poste chez une scale-up parisienne 2 mois après.",
-  },
-  {
-    name: 'Sara M.', role: 'UX Designer · Promo 2025', stars: 5,
-    quote: "La plateforme est intuitive, les formateurs experts et le suivi post-formation exceptionnel. Je recommande MIA à tous ceux qui veulent se reconvertir dans le digital.",
-  },
+  { n: '01', title: 'OPCO / Employeur', detail: 'Prise en charge possible' },
+  { n: '02', title: 'Pôle Emploi',      detail: 'AIF disponible'          },
+  { n: '03', title: 'Autofinancement',  detail: 'Paiement en 3×'          },
 ]
 
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return <span className="section-label">{children}</span>
-}
-
-// ─── Testimonial carousel ─────────────────────────────────────────────────────
-function TestimonialBlock() {
-  const [idx, setIdx] = useState(0)
-  const t = TESTIMONIALS[idx]
-  return (
-    <div className="grid items-start gap-14" style={{ gridTemplateColumns: '1fr 280px' }}>
-      <div>
-        <div className="flex gap-1 mb-8">
-          {Array.from({ length: t.stars }).map((_, i) => (
-            <Star key={i} className="w-4 h-4 fill-current" style={{ color: 'var(--text-accent)' }} />
-          ))}
-        </div>
-        <blockquote
-          className="font-heading leading-[1.35] mb-10 tracking-[-0.02em]"
-          style={{ fontSize: 'clamp(20px, 2.2vw, 26px)', color: 'var(--text-strong)', fontWeight: 400 }}
-        >
-          &ldquo;{t.quote}&rdquo;
-        </blockquote>
-        <div className="flex items-center gap-4">
-          <div className="w-11 h-11 rounded-full flex items-center justify-center text-[15px] font-bold text-white shrink-0"
-               style={{ background: 'linear-gradient(135deg, var(--mia-violet), var(--mia-purple))' }}>
-            {t.name[0]}
-          </div>
-          <div>
-            <p className="font-semibold text-[14px]" style={{ color: 'var(--text-strong)' }}>{t.name}</p>
-            <p className="text-[13px]" style={{ color: 'var(--text-muted)' }}>{t.role}</p>
-          </div>
-        </div>
-      </div>
-      <div className="flex flex-col justify-between h-full min-h-[200px] pl-10"
-           style={{ borderLeft: '1px solid var(--border-default)' }}>
-        <div className="flex flex-col">
-          {TESTIMONIALS.map((ti, i) => (
-            <button key={ti.name} type="button" onClick={() => setIdx(i)}
-                    className="text-left py-4 transition-colors"
-                    style={{ borderBottom: '1px solid var(--border-default)' }}>
-              <p className="text-[14px] font-semibold transition-colors"
-                 style={{ color: i === idx ? 'var(--text-accent)' : 'var(--text-muted)' }}>
-                {ti.name}
-              </p>
-              <p className="text-[12px] mt-0.5" style={{ color: 'var(--text-muted)' }}>
-                {ti.role.split('·')[1]?.trim()}
-              </p>
-            </button>
-          ))}
-        </div>
-        <div className="flex gap-2 pt-4">
-          <button type="button" aria-label="Précédent"
-                  onClick={() => setIdx((idx - 1 + TESTIMONIALS.length) % TESTIMONIALS.length)}
-                  className="w-9 h-9 rounded-full flex items-center justify-center transition-colors"
-                  style={{ border: '1px solid var(--border-default)' }}>
-            <ChevronLeft className="w-4 h-4" style={{ color: 'var(--text-muted)' }} />
-          </button>
-          <button type="button" aria-label="Suivant"
-                  onClick={() => setIdx((idx + 1) % TESTIMONIALS.length)}
-                  className="w-9 h-9 rounded-full flex items-center justify-center transition-colors"
-                  style={{ border: '1px solid var(--border-default)' }}>
-            <ChevronRight className="w-4 h-4" style={{ color: 'var(--text-muted)' }} />
-          </button>
-        </div>
-      </div>
-    </div>
-  )
 }
 
 // ─── Main component ───────────────────────────────────────────────────────────
@@ -209,10 +110,9 @@ export default function LandingPage({
           .fromTo('.hero-word',      { y: 72,  opacity: 0 }, { ...show, stagger: 0.08, duration: 0.8 }, '-=0.3')
           .fromTo('#hero-sub',       { y: 22,  opacity: 0 }, { ...show, duration: 0.55 }, '<0.2')
           .fromTo('#hero-ctas',  { y: 14,  opacity: 0 }, { ...show, stagger: 0.1,  duration: 0.45 }, '<0.2')
-          .fromTo('#hero-stats > *', { y: 30,  opacity: 0 }, { ...show, stagger: 0.08, duration: 0.6 }, '<0.15')
       } else {
         // Back-navigation: hero already scrolled past — reveal everything immediately
-        gsap.set('#hero-badge, .hero-word, #hero-sub, #hero-ctas, #hero-stats > *', { opacity: 1, y: 0 })
+        gsap.set('#hero-badge, .hero-word, #hero-sub, #hero-ctas', { opacity: 1, y: 0 })
       }
 
       ScrollTrigger.batch('.f-card', {
@@ -231,18 +131,6 @@ export default function LandingPage({
         )
       })
 
-      document.querySelectorAll<HTMLElement>('.kpi-val').forEach((el) => {
-        const end     = parseFloat(el.dataset.end ?? '0')
-        const isFloat = !Number.isInteger(end)
-        gsap.to({ v: 0 }, {
-          v: end, duration: 2, ease: 'power2.out',
-          scrollTrigger: { trigger: '#pourquoi', start: 'top 72%', once: true },
-          onUpdate(this: gsap.core.Tween) {
-            const v = (this.targets()[0] as { v: number }).v
-            el.textContent = isFloat ? v.toFixed(1) : String(Math.floor(v))
-          },
-        })
-      })
 
       document.querySelectorAll<HTMLElement>('.reveal-up').forEach((el, i) => {
         gsap.fromTo(el,
@@ -294,7 +182,6 @@ export default function LandingPage({
               ['#formations',   'Formations'   ],
               ['#pourquoi',     'Pourquoi MIA' ],
               ['#financements', 'Financements' ],
-              ['#temoignages',  'Témoignages'  ],
               ['#contact',      'Contact'      ],
             ].map(([href, label]) => (
               <a key={href} href={href}
@@ -349,7 +236,6 @@ export default function LandingPage({
             ['#formations',   'Formations'   ],
             ['#pourquoi',     'Pourquoi MIA' ],
             ['#financements', 'Financements' ],
-            ['#temoignages',  'Témoignages'  ],
             ['#contact',      'Contact'      ],
           ].map(([href, label]) => (
             <a key={href} href={href}
@@ -430,23 +316,6 @@ export default function LandingPage({
             <WaitlistForm />
           </div>
 
-          {/* Stats with vertical dividers */}
-          <div id="hero-stats" className="flex items-center justify-center">
-            {STATS.map(({ n, label }, i) => (
-              <div key={label} className="flex items-center">
-                {i > 0 && (
-                  <div className="stat-divider mx-10 shrink-0" style={{ width: 1, height: 40, background: 'rgba(255,255,255,0.14)' }} />
-                )}
-                <div className="text-center">
-                  <div className="font-heading text-[42px] leading-none tracking-[-0.025em] mb-1.5 text-white"
-                       style={{ fontWeight: 400 }}>
-                    {n}
-                  </div>
-                  <div className="text-[13px]" style={{ color: 'rgba(255,255,255,0.45)' }}>{label}</div>
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -568,9 +437,6 @@ export default function LandingPage({
           </div>
           <div className="reveal-up grid grid-cols-2 gap-x-10 gap-y-10">
             {[
-              { n: '850+', label: 'Étudiants formés'     },
-              { n: '94 %', label: "Taux d'insertion"     },
-              { n: '28+',  label: 'Formateurs certifiés' },
               { n: '2019', label: 'Année de fondation'   },
             ].map(({ n, label }) => (
               <div key={label}>
@@ -597,7 +463,7 @@ export default function LandingPage({
           {PILLARS.map((p, pidx) => (
             <div key={p.n} className="pillar-row grid items-start py-14"
                  style={{
-                   gridTemplateColumns: '110px 1fr 340px',
+                   gridTemplateColumns: '110px 1fr',
                    borderTop:    pidx === 0 ? '1px solid var(--border-default)' : undefined,
                    borderBottom: '1px solid var(--border-default)',
                  }}>
@@ -606,19 +472,6 @@ export default function LandingPage({
                 <p className="text-[19px] font-semibold tracking-[-0.02em] mb-3"
                    style={{ color: 'var(--text-strong)' }}>{p.title}</p>
                 <p className="text-[14px] leading-[1.82]" style={{ color: 'var(--text-muted)' }}>{p.desc}</p>
-              </div>
-              <div className="pillar-kpis grid grid-cols-2 gap-5 pl-10"
-                   style={{ borderLeft: '1px solid var(--border-default)' }}>
-                {p.kpis.map((k) => (
-                  <div key={k.label}>
-                    <div className="font-heading leading-none mb-1.5 tracking-[-0.04em]"
-                         style={{ fontSize: 'clamp(26px, 3vw, 36px)', color: 'var(--text-strong)', fontWeight: 400 }}>
-                      <span className="kpi-val" data-end={k.end}>0</span>
-                      <span style={{ color: 'var(--text-accent)' }}>{k.suffix}</span>
-                    </div>
-                    <div className="text-[12px] leading-[1.5]" style={{ color: 'var(--text-muted)' }}>{k.label}</div>
-                  </div>
-                ))}
               </div>
             </div>
           ))}
@@ -636,8 +489,8 @@ export default function LandingPage({
               Certifications reconnues par les professionnels
             </h2>
             <p className="text-[15px] leading-[1.75]" style={{ color: 'var(--text-muted)' }}>
-              Nos formations débouchent sur des certifications officiellement reconnues,
-              éligibles au CPF et valorisées sur le marché national et international.
+              Nos formations débouchent sur des certifications officiellement reconnues
+              et valorisées sur le marché national et international.
             </p>
           </div>
           <div className="reveal-up flex flex-wrap gap-3">
@@ -662,18 +515,9 @@ export default function LandingPage({
                 style={{ fontSize: 'clamp(28px, 3.5vw, 44px)', color: 'var(--text-strong)', fontWeight: 400 }}>
               Votre formation,<br />sans obstacle financier
             </h2>
-            <p className="text-[15px] leading-[1.75] mb-10" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-[15px] leading-[1.75]" style={{ color: 'var(--text-muted)' }}>
               Plusieurs dispositifs sont disponibles pour rendre votre formation accessible
               quelle que soit votre situation professionnelle.
-            </p>
-            <div className="flex items-baseline gap-3 mb-2">
-              <span className="font-heading leading-none tracking-[-0.04em]"
-                    style={{ fontSize: 'clamp(52px, 6vw, 72px)', color: 'var(--text-accent)', fontWeight: 400 }}>
-                100%
-              </span>
-            </div>
-            <p className="text-[16px] font-semibold" style={{ color: 'var(--text-strong)' }}>
-              De votre formation peut être prise en charge
             </p>
           </div>
           <div className="reveal-up flex flex-col" style={{ borderTop: '1px solid var(--border-default)' }}>
@@ -693,31 +537,6 @@ export default function LandingPage({
                 </div>
               </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ══ TÉMOIGNAGES ═══════════════════════════════════════════════════════ */}
-      <section id="temoignages" className="relative py-28">
-        <div className="mx-auto max-w-[1200px] px-8">
-          <div className="flex items-end justify-between mb-14 flex-wrap gap-6">
-            <div>
-              <SectionLabel>Témoignages</SectionLabel>
-              <h2 className="font-heading leading-[1.1] tracking-[-0.025em]"
-                  style={{ fontSize: 'clamp(28px, 3.5vw, 44px)', color: 'var(--text-strong)', fontWeight: 400 }}>
-                Ce que disent<br />nos étudiants
-              </h2>
-            </div>
-            <div className="flex items-center gap-2">
-              {Array.from({ length: 5 }).map((_, i) => (
-                <Star key={i} className="w-4 h-4 fill-current" style={{ color: 'var(--text-accent)' }} />
-              ))}
-              <span className="ml-2 text-[14px] font-semibold" style={{ color: 'var(--text-strong)' }}>4.9 / 5</span>
-              <span className="ml-1 text-[13px]" style={{ color: 'var(--text-muted)' }}>· 200+ avis</span>
-            </div>
-          </div>
-          <div className="reveal-up">
-            <TestimonialBlock />
           </div>
         </div>
       </section>
@@ -889,7 +708,7 @@ export default function LandingPage({
             {/* Link columns */}
             {[
               { heading: 'Formations', links: ['Développement Web', 'Data Science & IA', 'Business & Management', 'Design UX/UI'] },
-              { heading: 'MIA',        links: ['Qui sommes-nous', 'Certifications', 'Financements', 'Témoignages'] },
+              { heading: 'MIA',        links: ['Qui sommes-nous', 'Certifications', 'Financements'] },
             ].map(({ heading, links }) => (
               <div key={heading}>
                 <p className="text-[11px] font-bold tracking-[0.1em] uppercase mb-5"

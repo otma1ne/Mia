@@ -46,7 +46,6 @@ Les tarifs des formations sont indiqués en euros (€) toutes taxes comprises (
 - Virement bancaire
 - Chèque à l'ordre de MIA Académie
 - Prise en charge OPCO (sous réserve d'accord de l'organisme financeur)
-- Compte Personnel de Formation (CPF) via Mon Compte Formation
 
 En cas de financement partiel, la part restant à charge du stagiaire est due avant le début de la formation.
 

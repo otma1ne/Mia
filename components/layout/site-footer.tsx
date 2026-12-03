@@ -19,7 +19,6 @@ const LINK_COLS = [
       { label: 'Qui sommes-nous', href: '/#pourquoi'     },
       { label: 'Certifications',  href: '/#financements' },
       { label: 'Financements',    href: '/#financements' },
-      { label: 'Témoignages',     href: '/#temoignages'  },
     ],
   },
 ]
