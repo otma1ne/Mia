@@ -682,3 +682,67 @@ export async function sendContactReminderEmail({
 
   await transporter.sendMail({ from: FROM, to, subject, html })
 }
+
+// ─── Accusés de réception envoyés aux visiteurs ───────────────────────────────
+
+// Les textes saisis dans les formulaires publics sont échappés avant d'être
+// insérés dans le HTML de l'email.
+function escapeHtml(value: string) {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+}
+
+// Envoyé à la personne qui remplit le formulaire « Demande de formation ».
+export async function sendLeadConfirmationEmail(params: {
+  to: string
+  name: string
+  formationTitle: string
+}) {
+  const name      = escapeHtml(params.name)
+  const formation = escapeHtml(params.formationTitle)
+
+  await transporter.sendMail({
+    from:    FROM,
+    to:      params.to,
+    replyTo: CONTACT_TO,
+    subject: 'Nous avons bien reçu votre demande — MIA Académie',
+    html: shell(`
+      ${badge('Demande reçue')}
+      ${heading(`Merci, ${name}.`)}
+      ${para('Nous avons bien reçu votre demande. <strong>Un conseiller vous rappelle sous 24 h ouvrées</strong> pour échanger sur votre projet.')}
+      ${infoBox(`
+        <p style="margin:0 0 4px;font-size:12px;font-weight:700;color:${PURPLE};text-transform:uppercase;letter-spacing:0.06em;">Votre demande</p>
+        <p style="margin:0;font-size:14px;color:${NEAR_BK};font-weight:600;">${formation}</p>
+      `)}
+      ${para('Pensez à garder votre téléphone à portée de main. Si vous souhaitez compléter votre demande, il vous suffit de répondre à cet email.')}
+    `),
+  })
+}
+
+// Envoyé à la personne qui demande un rendez-vous via « Planifier un échange ».
+export async function sendPlanifierConfirmationEmail(input: PlanifierInput) {
+  const DAY_LABELS = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi']
+  const d        = new Date(input.date)
+  const dayLabel = `${DAY_LABELS[d.getDay()]} ${d.toLocaleDateString('fr-FR', { day: '2-digit', month: 'long', year: 'numeric' })}`
+
+  await transporter.sendMail({
+    from:    FROM,
+    to:      input.email,
+    replyTo: CONTACT_TO,
+    subject: 'Nous avons bien reçu votre demande de rendez-vous — MIA Académie',
+    html: shell(`
+      ${badge('Demande reçue')}
+      ${heading(`Merci, ${escapeHtml(input.firstName)}.`)}
+      ${para('Nous avons bien reçu votre demande de rendez-vous. <strong>Un conseiller vous rappelle sous 24 h ouvrées</strong> pour la confirmer.')}
+      ${infoBox(`
+        <p style="margin:0 0 4px;font-size:12px;font-weight:700;color:${PURPLE};text-transform:uppercase;letter-spacing:0.06em;">Créneau souhaité</p>
+        <p style="margin:0;font-size:14px;color:${NEAR_BK};font-weight:600;">${dayLabel} à ${escapeHtml(input.time)}</p>
+      `)}
+      ${para('Si ce créneau ne vous convient plus, ou pour toute question, il vous suffit de répondre à cet email.')}
+    `),
+  })
+}

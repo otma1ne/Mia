@@ -1,6 +1,6 @@
 ﻿'use server'
 
-import { sendPlanifierNotification } from '@/lib/email'
+import { sendPlanifierNotification, sendPlanifierConfirmationEmail } from '@/lib/email'
 import { createCalendarEvent }       from '@/lib/google-calendar'
 import { notifyNewContact, parisToUtc } from '@/lib/contact-notifications'
 import { db }                        from '@/lib/db'
@@ -84,6 +84,13 @@ export async function submitPlanifier(input: PlanifierInput) {
     await sendPlanifierNotification(input)
   } catch (err) {
     console.error('[planifier] Email error:', err)
+  }
+
+  // Email de confirmation à la personne (non bloquant en cas d'échec)
+  try {
+    await sendPlanifierConfirmationEmail(input)
+  } catch (err) {
+    console.error('[planifier] Confirmation email error:', err)
   }
 
   // Enregistrement en base (sert aux rappels Telegram avant le RDV)

@@ -4,6 +4,7 @@ import { headers } from 'next/headers'
 import { db } from '@/lib/db'
 import { checkRateLimit, getClientIp } from '@/lib/rate-limit'
 import { notifyNewLead } from '@/lib/lead-notifications'
+import { sendLeadConfirmationEmail } from '@/lib/email'
 
 export interface LeadInput {
   name: string
@@ -86,6 +87,13 @@ export async function submitLead(input: LeadInput) {
     await notifyNewLead({ name, email, phone, company, formation: formationTitle, message })
   } catch (err) {
     console.error('[leads] notification error:', err)
+  }
+
+  // Email de confirmation à la personne (non bloquant en cas d'échec)
+  try {
+    await sendLeadConfirmationEmail({ to: email, name, formationTitle })
+  } catch (err) {
+    console.error('[leads] confirmation email error:', err)
   }
 
   return { success: true }
