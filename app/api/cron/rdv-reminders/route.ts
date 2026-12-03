@@ -41,5 +41,10 @@ export async function GET(request: NextRequest) {
     }
   }
 
-  return NextResponse.json({ ok: true, checked: rdvs.length, sent })
+  // Pour le diagnostic : nombre de RDV à venir qui attendent encore leur rappel
+  const pending = await db.rdvRequest.count({
+    where: { reminderSentAt: null, startsAt: { gt: now } },
+  }).catch(() => null)
+
+  return NextResponse.json({ ok: true, checked: rdvs.length, sent, pending })
 }

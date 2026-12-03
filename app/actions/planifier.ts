@@ -51,10 +51,15 @@ export async function submitPlanifier(input: PlanifierInput) {
     return { success: false, error: 'Adresse email invalide.' }
   }
 
-  const selectedDate = new Date(input.date)
-  const today        = new Date(); today.setHours(0, 0, 0, 0)
-  if (selectedDate < today) {
-    return { success: false, error: 'Veuillez choisir une date future.' }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(input.date) || !/^\d{2}:\d{2}$/.test(input.time)) {
+    return { success: false, error: 'Date ou heure invalide.' }
+  }
+
+  // Le créneau (heure de Paris) doit être dans le futur : sinon aucun rappel
+  // ne pourrait être envoyé avant le rendez-vous.
+  const startsAt = parisToUtc(input.date, input.time)
+  if (isNaN(startsAt.getTime()) || startsAt.getTime() <= Date.now()) {
+    return { success: false, error: 'Ce créneau est déjà passé. Veuillez choisir une date et une heure futures.' }
   }
 
   const eventTitle = `Échange conseil — ${input.firstName} ${input.lastName}`
@@ -104,7 +109,7 @@ export async function submitPlanifier(input: PlanifierInput) {
         date:      input.date,
         time:      input.time,
         message:   input.message || null,
-        startsAt:  parisToUtc(input.date, input.time),
+        startsAt,
       },
     })
   } catch (err) {
