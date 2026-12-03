@@ -12,9 +12,11 @@ import Lenis from 'lenis'
 import {
   ArrowRight, MapPin, Phone, Mail, Clock,
   CheckCircle2, BookOpen,
-  Menu, X,
+  Menu, X, User, Building2,
 } from 'lucide-react'
 import WaitlistForm from '@/components/landing/waitlist-form'
+import SpaceSwitch from '@/components/layout/space-switch'
+import { FOOTER_COLS } from '@/components/landing/footer-links'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -62,14 +64,124 @@ const PILLARS = [
   },
 ]
 
-const CERTS = ['Qualiopi', 'RNCP', 'OPCO', 'Microsoft', 'AWS']
-
-const FINANCEMENTS = [
-  { n: '01', title: 'OPCO / Employeur', detail: 'Prise en charge possible' },
-  { n: '02', title: 'Pôle Emploi',      detail: 'AIF disponible'          },
-  { n: '03', title: 'Autofinancement',  detail: 'Paiement en 3×'          },
+const PILLARS_ENTREPRISES = [
+  PILLARS[0],
+  {
+    n: '02',
+    title: 'Des programmes adaptés à votre activité',
+    desc: 'Nous partons de vos enjeux métier pour proposer un parcours directement utile à vos collaborateurs.',
+  },
+  {
+    n: '03',
+    title: 'Un interlocuteur dédié',
+    desc: 'Un conseiller suit votre projet, de la définition du besoin jusqu’au bilan de fin de formation.',
+  },
 ]
 
+const CERTS = ['Qualiopi', 'RNCP', 'OPCO', 'Microsoft', 'AWS']
+
+export type LandingSpace = 'accueil' | 'particuliers' | 'entreprises'
+
+const FINANCEMENTS: Record<LandingSpace, { n: string; title: string; detail: string }[]> = {
+  accueil: [
+    { n: '01', title: 'OPCO / Employeur', detail: 'Prise en charge possible' },
+    { n: '02', title: 'France Travail',   detail: 'AIF disponible'          },
+    { n: '03', title: 'Autofinancement',  detail: 'Paiement en 3×'          },
+  ],
+  particuliers: [
+    { n: '01', title: 'France Travail',   detail: 'AIF disponible pour les demandeurs d’emploi' },
+    { n: '02', title: 'Votre employeur',  detail: 'Prise en charge possible via le plan de formation' },
+    { n: '03', title: 'Autofinancement',  detail: 'Paiement en 3×' },
+  ],
+  entreprises: [
+    { n: '01', title: 'OPCO',                         detail: 'Prise en charge possible selon votre branche' },
+    { n: '02', title: 'Plan de développement des compétences', detail: 'Budget formation de l’entreprise' },
+    { n: '03', title: 'Financement direct',           detail: 'Facturation à l’entreprise' },
+  ],
+}
+
+const NAV_LINKS: Record<LandingSpace, [string, string][]> = {
+  accueil: [
+    ['#espaces',  'Nos offres'   ],
+    ['#about',    'Qui sommes-nous' ],
+    ['#pourquoi', 'Pourquoi MIA' ],
+    ['#contact',  'Contact'      ],
+  ],
+  particuliers: [
+    ['#formations',   'Formations'   ],
+    ['#pourquoi',     'Pourquoi MIA' ],
+    ['#financements', 'Financements' ],
+    ['#contact',      'Contact'      ],
+  ],
+  entreprises: [
+    ['#offre',        'Notre offre'  ],
+    ['#formations',   'Formations'   ],
+    ['#financements', 'Financements' ],
+    ['#contact',      'Contact'      ],
+  ],
+}
+
+const ENTREPRISE_OFFRE = [
+  {
+    n: '01',
+    title: 'Formations sur mesure',
+    desc: 'Nous construisons le programme avec vous, à partir des besoins réels de vos équipes et de vos objectifs.',
+  },
+  {
+    n: '02',
+    title: 'Dans vos locaux ou à distance',
+    desc: 'Sessions en présentiel dans votre entreprise, dans nos locaux, ou en classe virtuelle selon vos contraintes.',
+  },
+  {
+    n: '03',
+    title: 'Suivi et évaluation',
+    desc: 'Évaluation des acquis, bilans de fin de formation et documents administratifs pour votre OPCO.',
+  },
+]
+
+const HERO: Record<LandingSpace, { badge: string; badgeShort: string; line1: string[]; line2: string[]; sub: string }> = {
+  accueil: {
+    badge: 'Formateurs actifs en entreprise, certifiés RNCP',
+    badgeShort: 'Certifiés RNCP',
+    line1: ['Développez', 'vos', 'compétences.'],
+    line2: ['Façonnez', 'votre', 'avenir.'],
+    sub: 'MIA Académie forme les particuliers et les équipes en entreprise grâce à des programmes certifiés et des formateurs experts du terrain.',
+  },
+  particuliers: {
+    badge: 'Formations certifiantes pour les particuliers',
+    badgeShort: 'Particuliers',
+    line1: ['Développez', 'vos', 'compétences.'],
+    line2: ['Façonnez', 'votre', 'avenir.'],
+    sub: 'Salarié, demandeur d’emploi ou en reconversion : MIA Académie vous accompagne dans votre projet grâce à des programmes certifiés et des formateurs experts du terrain.',
+  },
+  entreprises: {
+    badge: 'Formations pour les entreprises',
+    badgeShort: 'Entreprises',
+    line1: ['Formez', 'vos', 'équipes.'],
+    line2: ['Faites', 'grandir', 'votre entreprise.'],
+    sub: 'MIA Académie conçoit des formations adaptées à vos équipes, en présentiel ou à distance, avec des formateurs experts du terrain.',
+  },
+}
+
+
+const SPACE_CARDS = [
+  {
+    href: '/particuliers',
+    label: 'Particuliers',
+    title: 'Je me forme',
+    desc: 'Salarié, demandeur d’emploi ou en reconversion : trouvez la formation qui vous correspond.',
+    cta: 'Espace Particuliers',
+    Icon: User,
+  },
+  {
+    href: '/entreprises',
+    label: 'Entreprises',
+    title: 'Je forme mes équipes',
+    desc: 'Formations sur mesure pour vos collaborateurs, en présentiel ou à distance.',
+    cta: 'Espace Entreprises',
+    Icon: Building2,
+  },
+] as const
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return <span className="section-label">{children}</span>
@@ -78,11 +190,14 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
 // ─── Main component ───────────────────────────────────────────────────────────
 export default function LandingPage({
   formations,
-  categories,
+  space = 'accueil',
 }: {
   formations: LandingFormation[]
-  categories: LandingCategory[]
+  categories?: LandingCategory[]
+  space?: LandingSpace
 }) {
+  const navLinks = NAV_LINKS[space]
+  const hero = HERO[space]
   const rafRef   = useRef<((time: number) => void) | null>(null)
   const lenisRef = useRef<Lenis | null>(null)
   const [menuOpen, setMenuOpen] = useState(false)
@@ -109,10 +224,10 @@ export default function LandingPage({
           .fromTo('#hero-badge',     { y: 18,  opacity: 0 }, { ...show, duration: 0.5 })
           .fromTo('.hero-word',      { y: 72,  opacity: 0 }, { ...show, stagger: 0.08, duration: 0.8 }, '-=0.3')
           .fromTo('#hero-sub',       { y: 22,  opacity: 0 }, { ...show, duration: 0.55 }, '<0.2')
-          .fromTo('#hero-ctas',  { y: 14,  opacity: 0 }, { ...show, stagger: 0.1,  duration: 0.45 }, '<0.2')
+          .fromTo('#hero-ctas > *', { y: 14,  opacity: 0 }, { ...show, stagger: 0.1,  duration: 0.45 }, '<0.2')
       } else {
         // Back-navigation: hero already scrolled past — reveal everything immediately
-        gsap.set('#hero-badge, .hero-word, #hero-sub, #hero-ctas', { opacity: 1, y: 0 })
+        gsap.set('#hero-badge, .hero-word, #hero-sub, #hero-ctas > *', { opacity: 1, y: 0 })
       }
 
       ScrollTrigger.batch('.f-card', {
@@ -177,13 +292,9 @@ export default function LandingPage({
             </div>
           </Link>
 
-          <div className="hidden md:flex items-center gap-7">
-            {[
-              ['#formations',   'Formations'   ],
-              ['#pourquoi',     'Pourquoi MIA' ],
-              ['#financements', 'Financements' ],
-              ['#contact',      'Contact'      ],
-            ].map(([href, label]) => (
+          <div className="hidden lg:flex items-center gap-5">
+            <SpaceSwitch space={space === 'accueil' ? undefined : space} />
+            {navLinks.map(([href, label]) => (
               <a key={href} href={href}
                  onClick={scrollTo(href)}
                  className="nav-link text-[14px] font-medium">
@@ -195,12 +306,12 @@ export default function LandingPage({
           {/* Col 3 — CTA on desktop, hamburger on mobile (single grid cell) */}
           <div className="flex items-center justify-self-end">
             <Link href="/login"
-                  className="nav-btn-primary hidden md:inline-flex items-center gap-2 text-[14px] font-semibold px-5 py-2.5 rounded-[32px] hover:-translate-y-px transition-transform">
+                  className="nav-btn-primary hidden lg:inline-flex items-center gap-2 text-[14px] font-semibold px-5 py-2.5 rounded-[32px] hover:-translate-y-px transition-transform">
               Mon espace <ArrowRight className="w-3.5 h-3.5" />
             </Link>
             <button
               type="button"
-              className="md:hidden nav-hamburger p-2 rounded-lg"
+              className="lg:hidden nav-hamburger p-2 rounded-lg"
               onClick={() => setMenuOpen(o => !o)}
               aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
               aria-expanded={menuOpen}
@@ -231,13 +342,9 @@ export default function LandingPage({
             <X className="w-5 h-5" />
           </button>
         </div>
+        <div className="nav-side-switch"><SpaceSwitch space={space === 'accueil' ? undefined : space} onNavigate={() => setMenuOpen(false)} /></div>
         <nav className="nav-side-links">
-          {[
-            ['#formations',   'Formations'   ],
-            ['#pourquoi',     'Pourquoi MIA' ],
-            ['#financements', 'Financements' ],
-            ['#contact',      'Contact'      ],
-          ].map(([href, label]) => (
+          {navLinks.map(([href, label]) => (
             <a key={href} href={href}
                onClick={(e) => { scrollTo(href)(e); setMenuOpen(false) }}
                className="nav-side-link">
@@ -277,49 +384,112 @@ export default function LandingPage({
                style={{ border: '1px solid rgba(255,255,255,0.14)', background: 'rgba(255,255,255,0.06)' }}>
             <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold text-white"
                   style={{ background: 'var(--mia-purple)' }}>
-              EXPERT
+              {space === 'entreprises' ? 'ENTREPRISES' : space === 'particuliers' ? 'PARTICULIERS' : 'EXPERT'}
             </span>
             <span className="text-[13px] pr-1.5" style={{ color: 'rgba(255,255,255,0.65)' }}>
-              <span className="sm:hidden">Certifiés RNCP</span>
-              <span className="hidden sm:inline">Formateurs actifs en entreprise, certifiés RNCP</span>
+              <span className="sm:hidden">{hero.badgeShort}</span>
+              <span className="hidden sm:inline">{hero.badge}</span>
             </span>
           </div>
 
           {/* H1 */}
           <h1 className="font-heading leading-[1.06] tracking-[-0.03em] mb-6"
               style={{ fontSize: 'clamp(44px, 6.5vw, 92px)', fontWeight: 400 }}>
-            <span className="hero-word-wrap"><span className="hero-word text-white">Développez&nbsp;</span></span>
-            <span className="hero-word-wrap"><span className="hero-word text-white">vos&nbsp;</span></span>
-            <span className="hero-word-wrap"><span className="hero-word text-white">compétences.</span></span>
+            {hero.line1.map((w, i) => (
+              <span key={`l1-${i}`} className="hero-word-wrap">
+                <span className="hero-word text-white">{w}{i < hero.line1.length - 1 ? '\u00a0' : ''}</span>
+              </span>
+            ))}
             <br />
-            <span className="hero-word-wrap">
-              <span className="hero-word" style={{ color: 'var(--mia-violet)' }}>Façonnez&nbsp;</span>
-            </span>
-            <span className="hero-word-wrap">
-              <span className="hero-word" style={{ color: 'var(--mia-violet)' }}>votre&nbsp;</span>
-            </span>
-            <span className="hero-word-wrap">
-              <span className="hero-word" style={{ color: 'var(--mia-violet)' }}>avenir.</span>
-            </span>
+            {hero.line2.map((w, i) => (
+              <span key={`l2-${i}`} className="hero-word-wrap">
+                <span className="hero-word" style={{ color: 'var(--mia-violet)' }}>
+                  {w}{i < hero.line2.length - 1 ? '\u00a0' : ''}
+                </span>
+              </span>
+            ))}
           </h1>
 
           {/* Subtitle */}
           <p id="hero-sub"
              className="text-[17px] leading-[1.75] mb-10 mx-auto max-w-[520px]"
              style={{ color: 'rgba(255,255,255,0.55)' }}>
-            MIA Académie accompagne les professionnels dans leur montée en compétences
-            grâce à des programmes certifiés et des formateurs experts du terrain.
+            {hero.sub}
           </p>
 
-          {/* Waitlist form */}
+          {/* Accueil : choix de l'espace — Particuliers : liste d'attente — Entreprises : devis */}
           <div id="hero-ctas" className="mb-16">
-            <WaitlistForm />
+            {space === 'accueil' && (
+              <div id="espaces" className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left max-w-[720px] mx-auto">
+                {SPACE_CARDS.map(({ href, label, title, desc, cta, Icon }) => (
+                  <Link key={href} href={href} className="space-card group">
+                    <span className="space-card-icon"><Icon className="w-5 h-5" /></span>
+                    <span className="space-card-label">{label}</span>
+                    <span className="space-card-title">{title}</span>
+                    <span className="space-card-desc">{desc}</span>
+                    <span className="space-card-cta">
+                      {cta} <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            )}
+            {space === 'particuliers' && <WaitlistForm />}
+            {space === 'entreprises' && (
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+                <Link href="/demande-formation"
+                      className="inline-flex items-center gap-2 px-7 py-3.5 rounded-[32px] text-[15px] font-semibold text-white transition-transform hover:-translate-y-px"
+                      style={{ background: 'var(--mia-purple)' }}>
+                  Demander un devis <ArrowRight className="w-4 h-4" />
+                </Link>
+                <Link href="/planifier"
+                      className="inline-flex items-center gap-2 px-7 py-3.5 rounded-[32px] text-[15px] font-semibold transition-transform hover:-translate-y-px"
+                      style={{ color: '#fff', border: '1px solid rgba(255,255,255,0.25)' }}>
+                  Planifier un échange
+                </Link>
+              </div>
+            )}
           </div>
 
         </div>
       </section>
 
       {/* ══ FORMATIONS — 3-col card grid ══════════════════════════════════════ */}
+      {/* ══ OFFRE ENTREPRISES ═════════════════════════════════════════════════ */}
+      {space === 'entreprises' && (
+        <section id="offre" className="relative py-28">
+          <div className="mx-auto max-w-[1200px] px-8">
+            <SectionLabel>Notre offre entreprises</SectionLabel>
+            <h2 className="font-heading leading-[1.1] tracking-[-0.025em] mb-6 max-w-[640px]"
+                style={{ fontSize: 'clamp(28px, 3.5vw, 48px)', color: 'var(--text-strong)', fontWeight: 400 }}>
+              Des formations pensées pour vos équipes
+            </h2>
+            <p className="text-[15px] leading-[1.82] mb-14 max-w-[620px]" style={{ color: 'var(--text-muted)' }}>
+              Montée en compétences d’un service, intégration de nouveaux collaborateurs ou
+              accompagnement d’un projet de transformation : nous construisons avec vous la formation adaptée.
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {ENTREPRISE_OFFRE.map((o) => (
+                <div key={o.n} className="reveal-up rounded-[20px] p-8"
+                     style={{ background: 'var(--surface-muted)', border: '1px solid var(--border-default)' }}>
+                  <div className="text-[11px] font-bold tracking-[0.08em] mb-4" style={{ color: 'var(--text-accent)' }}>{o.n}</div>
+                  <p className="text-[19px] font-semibold tracking-[-0.02em] mb-3" style={{ color: 'var(--text-strong)' }}>{o.title}</p>
+                  <p className="text-[14px] leading-[1.75]" style={{ color: 'var(--text-muted)' }}>{o.desc}</p>
+                </div>
+              ))}
+            </div>
+            <div className="mt-10">
+              <Link href="/demande-formation"
+                    className="inline-flex items-center gap-2.5 px-6 py-3 rounded-[32px] text-white text-[14px] font-semibold transition-all hover:-translate-y-px"
+                    style={{ background: 'var(--mia-purple)' }}>
+                Demander un devis <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {space !== 'accueil' && (<>
       <section id="formations" className="py-24" style={{ background: 'var(--surface)' }}>
         <div className="mx-auto max-w-[1200px] px-8">
           <div className="flex items-end justify-between mb-12 flex-wrap gap-6">
@@ -327,7 +497,7 @@ export default function LandingPage({
               <SectionLabel>Catalogue</SectionLabel>
               <h2 className="font-heading leading-[1.1] tracking-[-0.025em]"
                   style={{ fontSize: 'clamp(28px, 3.5vw, 48px)', color: 'var(--text-strong)', fontWeight: 400 }}>
-                Nos formations
+                {space === 'entreprises' ? 'Formations pour vos équipes' : 'Nos formations'}
               </h2>
             </div>
             {formations.length > 0 && (
@@ -414,8 +584,10 @@ export default function LandingPage({
           )}
         </div>
       </section>
+      </>)}
 
       {/* ══ À PROPOS ══════════════════════════════════════════════════════════ */}
+      {space === 'accueil' && (<>
       <section id="about" className="relative py-28">
         <div className="info-two-col mx-auto max-w-[1200px] px-8 grid gap-20 items-start"
              style={{ gridTemplateColumns: '1fr 1fr' }}>
@@ -450,6 +622,7 @@ export default function LandingPage({
           </div>
         </div>
       </section>
+      </>)}
 
       {/* ══ POURQUOI MIA ═══════════════════════════════════════════════════════ */}
       <section id="pourquoi" className="relative py-28" style={{ background: 'var(--surface-muted)' }}>
@@ -460,7 +633,7 @@ export default function LandingPage({
             La seule académie avec double expertise Conseil &amp; Formation
           </h2>
 
-          {PILLARS.map((p, pidx) => (
+          {(space === 'entreprises' ? PILLARS_ENTREPRISES : PILLARS).map((p, pidx) => (
             <div key={p.n} className="pillar-row grid items-start py-14"
                  style={{
                    gridTemplateColumns: '110px 1fr',
@@ -479,6 +652,7 @@ export default function LandingPage({
       </section>
 
       {/* ══ CERTIFICATIONS ════════════════════════════════════════════════════ */}
+      {space !== 'particuliers' && (<>
       <section id="certifications" className="relative py-28">
         <div className="info-two-col mx-auto max-w-[1200px] px-8 grid gap-20 items-center"
              style={{ gridTemplateColumns: '1fr 1fr' }}>
@@ -504,8 +678,10 @@ export default function LandingPage({
           </div>
         </div>
       </section>
+      </>)}
 
       {/* ══ FINANCEMENTS ══════════════════════════════════════════════════════ */}
+      {space !== 'accueil' && (<>
       <section id="financements" className="relative py-28" style={{ background: 'var(--surface-muted)' }}>
         <div className="info-two-col mx-auto max-w-[1200px] px-8 grid gap-20 items-start"
              style={{ gridTemplateColumns: '1fr 1fr' }}>
@@ -513,15 +689,18 @@ export default function LandingPage({
             <SectionLabel>Nos financements</SectionLabel>
             <h2 className="font-heading leading-[1.1] tracking-[-0.025em] mb-5"
                 style={{ fontSize: 'clamp(28px, 3.5vw, 44px)', color: 'var(--text-strong)', fontWeight: 400 }}>
-              Votre formation,<br />sans obstacle financier
+              {space === 'entreprises'
+                ? <>Former vos équipes,<br />avec le bon financement</>
+                : <>Votre formation,<br />sans obstacle financier</>}
             </h2>
             <p className="text-[15px] leading-[1.75]" style={{ color: 'var(--text-muted)' }}>
-              Plusieurs dispositifs sont disponibles pour rendre votre formation accessible
-              quelle que soit votre situation professionnelle.
+              {space === 'entreprises'
+                ? 'Nous vous aidons à identifier le financement adapté et vous fournissons les documents nécessaires pour votre demande de prise en charge.'
+                : 'Plusieurs dispositifs sont disponibles pour rendre votre formation accessible quelle que soit votre situation professionnelle.'}
             </p>
           </div>
           <div className="reveal-up flex flex-col" style={{ borderTop: '1px solid var(--border-default)' }}>
-            {FINANCEMENTS.map((f) => (
+            {FINANCEMENTS[space].map((f) => (
               <div key={f.title} className="flex items-center gap-5 py-6"
                    style={{ borderBottom: '1px solid var(--border-default)' }}>
                 <span className="text-[11px] font-bold w-8 shrink-0 tracking-[0.04em]"
@@ -540,8 +719,10 @@ export default function LandingPage({
           </div>
         </div>
       </section>
+      </>)}
 
       {/* ══ CTA — rounded dark container ══════════════════════════════════════ */}
+      {space === 'particuliers' && (<>
       <section id="cta" className="py-12 sm:py-20 px-4 sm:px-8">
         <div id="cta-inner"
              className="mx-auto max-w-[1200px] rounded-[28px] p-16 grid items-center gap-10"
@@ -577,8 +758,10 @@ export default function LandingPage({
           </div>
         </div>
       </section>
+      </>)}
 
       {/* ── Vous êtes formateur ? ───────────────────────────────────── */}
+      {space === 'accueil' && (<>
       <section className="relative py-20" style={{ background: 'var(--surface-default)' }}>
         <div className="mx-auto max-w-7xl px-6 lg:px-12">
           <div className="reveal-up rounded-[24px] px-10 py-12 flex flex-col md:flex-row items-center justify-between gap-8"
@@ -622,6 +805,7 @@ export default function LandingPage({
           </div>
         </div>
       </section>
+      </>)}
 
       {/* ══ CONTACT ═══════════════════════════════════════════════════════════ */}
       <section id="contact" className="relative py-28" style={{ background: 'var(--surface-muted)' }}>
@@ -631,7 +815,7 @@ export default function LandingPage({
             <SectionLabel>Contact</SectionLabel>
             <h2 className="font-heading leading-[1.05] tracking-[-0.02em] mb-5"
                 style={{ fontSize: 'clamp(22px, 2.5vw, 32px)', color: 'var(--text-strong)', fontWeight: 400 }}>
-              Parlons de votre<br />projet de formation
+              {space === 'entreprises' ? <>Parlons des besoins<br />de vos équipes</> : <>Parlons de votre<br />projet de formation</>}
             </h2>
             <p className="text-[15px] leading-[1.82] mb-8" style={{ color: 'var(--text-muted)' }}>
               Notre équipe pédagogique est disponible pour répondre à toutes vos questions
@@ -653,11 +837,20 @@ export default function LandingPage({
                 </div>
               ))}
             </div>
-            <Link href="/planifier"
-                  className="inline-flex items-center gap-2.5 px-6 py-3 rounded-[32px] text-white text-[14px] font-semibold transition-all hover:-translate-y-px"
-                  style={{ background: 'var(--mia-near-black)' }}>
-              Planifier un échange <ArrowRight className="w-4 h-4" />
-            </Link>
+            <div className="flex flex-wrap gap-3">
+              {space === 'entreprises' && (
+                <Link href="/demande-formation"
+                      className="inline-flex items-center gap-2.5 px-6 py-3 rounded-[32px] text-white text-[14px] font-semibold transition-all hover:-translate-y-px"
+                      style={{ background: 'var(--mia-purple)' }}>
+                  Demander un devis <ArrowRight className="w-4 h-4" />
+                </Link>
+              )}
+              <Link href="/planifier"
+                    className="inline-flex items-center gap-2.5 px-6 py-3 rounded-[32px] text-white text-[14px] font-semibold transition-all hover:-translate-y-px"
+                    style={{ background: 'var(--mia-near-black)' }}>
+                Planifier un échange <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
           </div>
           <div className="reveal-up">
             <SectionLabel>Horaires</SectionLabel>
@@ -706,22 +899,19 @@ export default function LandingPage({
             </div>
 
             {/* Link columns */}
-            {[
-              { heading: 'Formations', links: ['Développement Web', 'Data Science & IA', 'Business & Management', 'Design UX/UI'] },
-              { heading: 'MIA',        links: ['Qui sommes-nous', 'Certifications', 'Financements'] },
-            ].map(({ heading, links }) => (
+            {FOOTER_COLS.map(({ heading, links }) => (
               <div key={heading}>
                 <p className="text-[11px] font-bold tracking-[0.1em] uppercase mb-5"
                    style={{ color: 'var(--mia-slate)' }}>{heading}</p>
                 <div className="flex flex-col gap-3">
-                  {links.map(link => (
-                    <a key={link} href="#"
+                  {links.map(({ label, href }) => (
+                    <Link key={label} href={href}
                        className="text-[14px] transition-colors"
                        style={{ color: 'rgba(255,255,255,0.45)' }}
                        onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = '#fff'}
                        onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.45)'}>
-                      {link}
-                    </a>
+                      {label}
+                    </Link>
                   ))}
                 </div>
               </div>
@@ -757,14 +947,14 @@ export default function LandingPage({
               © {new Date().getFullYear()} MIA Académie. Tous droits réservés.
             </span>
             <div className="flex gap-5">
-              {['Confidentialité', 'Conditions'].map(item => (
-                <a key={item} href="#"
+              {[['Confidentialité', '/legal/privacy'], ['Conditions', '/legal/terms']].map(([item, href]) => (
+                <Link key={item} href={href}
                    className="text-[12px] transition-colors"
                    style={{ color: 'rgba(255,255,255,0.25)' }}
                    onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.6)'}
                    onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.25)'}>
                   {item}
-                </a>
+                </Link>
               ))}
             </div>
           </div>

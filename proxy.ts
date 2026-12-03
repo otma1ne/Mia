@@ -7,7 +7,7 @@ import type { Session } from 'next-auth'
 // Use Edge-compatible config (no Prisma) for route protection
 const { auth } = NextAuth(authConfig)
 
-const publicRoutes = ['/']
+const publicRoutes = ['/', '/particuliers', '/entreprises']
 const authRoutes = ['/login', '/register']
 const publicPrefixes = ['/courses', '/evaluation', '/signature', '/formations', '/planifier', '/demande-formation', '/rejoindre-notre-equipe', '/legal', '/bilan']
 

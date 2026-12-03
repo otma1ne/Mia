@@ -204,9 +204,23 @@
 .nav-side-cta:hover { background: var(--mia-violet); }
 
 /* Hide side-menu on desktop */
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .nav-side-overlay,
   .nav-side-panel { display: none; }
+}
+
+/* Particuliers | Entreprises switch inside the mobile panel */
+.nav-side-switch {
+  padding: 16px 24px 0;
+}
+
+/* Below desktop: flex row so hidden grid items don't collapse columns */
+@media (max-width: 1023px) {
+  .nav-content {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: center;
+  }
 }
 
 /* ─── Hero word-split animation ──────────── */
@@ -317,4 +331,59 @@
 
   /* CTA — stack on tablet */
   #cta-inner { grid-template-columns: 1fr !important; padding: 48px 40px !important; }
+}
+
+/* ─── Accueil : cartes de choix Particuliers / Entreprises ─────────── */
+.space-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 28px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  text-decoration: none;
+  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+.space-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--mia-purple-soft, var(--mia-violet));
+  background: rgba(107, 43, 217, 0.18);
+}
+.space-card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--mia-purple);
+  margin-bottom: 8px;
+}
+.space-card-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+.space-card-title {
+  font-size: 24px;
+  line-height: 1.2;
+  font-weight: 600;
+}
+.space-card-desc {
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.6);
+}
+.space-card-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--mia-violet);
 }
