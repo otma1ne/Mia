@@ -44,21 +44,6 @@ export default function AuthPanel() {
           ))}
         </ul>
 
-        {/* Testimonial */}
-        <div className="bg-white/10 border border-white/15 rounded-2xl p-5">
-          <p className="text-white/90 text-sm leading-relaxed">
-            &ldquo;MIA Académie a transformé mon parcours. En 6 mois j&apos;ai acquis les compétences pour décrocher mon premier emploi de développeuse.&rdquo;
-          </p>
-          <div className="flex items-center gap-3 mt-4">
-            <div className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center text-white font-semibold text-xs shrink-0">
-              YB
-            </div>
-            <div>
-              <p className="text-white text-sm font-medium">Yasmine B.</p>
-              <p className="text-white/50 text-xs">Développeuse Web · Promo 2025</p>
-            </div>
-          </div>
-        </div>
       </div>
     </div>
   )

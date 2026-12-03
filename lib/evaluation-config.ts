@@ -78,7 +78,7 @@ export const EVALUATION_FIELDS: EvaluationField[] = [
   },
   {
     key: 'financement',
-    label: 'Quels sont les moyens de financement envisagés pour votre formation ? (CPF, autofinancement, financement par un tiers)',
+    label: 'Quels sont les moyens de financement envisagés pour votre formation ? (autofinancement, OPCO, financement par un tiers)',
     type: 'textarea',
     required: false,
   },

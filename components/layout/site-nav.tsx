@@ -12,7 +12,6 @@ const NAV_LINKS = [
   ['/#formations',   'Formations'   ],
   ['/#pourquoi',     'Pourquoi MIA' ],
   ['/#financements', 'Financements' ],
-  ['/#temoignages',  'Témoignages'  ],
   ['/#contact',      'Contact'      ],
 ] as const
 

@@ -209,7 +209,7 @@ export default async function PublicFormationPage({
                       <span className="fd-price-n">{formation.price.toLocaleString('fr-FR')}</span>
                       <span className="fd-price-unit">€</span>
                     </div>
-                    <p className="fd-price-note">Financement CPF / OPCO disponible</p>
+                    <p className="fd-price-note">Financement OPCO disponible</p>
                   </>
                 ) : (
                   <>
@@ -240,7 +240,7 @@ export default async function PublicFormationPage({
             </div>
 
             <div className="fd-trust">
-              {['Formation certifiée Qualiopi', 'Éligible CPF & OPCO', 'Formateurs experts du terrain'].map(item => (
+              {['Formation certifiée Qualiopi', 'Éligible OPCO', 'Formateurs experts du terrain'].map(item => (
                 <div key={item} className="fd-trust-item">
                   <div className="fd-trust-dot-wrap">
                     <div className="fd-trust-dot" />

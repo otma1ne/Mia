@@ -37,7 +37,7 @@ const STEPS = [
 
 const TRUST = [
   'Accompagnement gratuit et sans engagement',
-  'Éligible CPF, OPCO et Pôle Emploi',
+  'Éligible OPCO et Pôle Emploi',
   'Formateurs certifiés et experts du terrain',
 ]
 
@@ -73,7 +73,7 @@ export default function PlanifierPage() {
             <h2 className="pl-section-title font-heading">Pourquoi prendre rendez-vous ?</h2>
             <p className="pl-desc">
               Nos conseillers vous accompagnent dans le choix de la formation adaptée,
-              les modalités de financement (CPF, OPCO, Pôle Emploi) et les prochaines
+              les modalités de financement (OPCO, Pôle Emploi) et les prochaines
               dates disponibles — sans engagement.
             </p>
 
